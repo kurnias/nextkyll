@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="nav-container header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+
+    <nav class="site-nav">
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="{{ '/photos/' | relative_url }}">Photos</a>
+
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" type="button">
+        <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2.2"></path>
+          <path d="M12 19.8V22"></path>
+          <path d="M4.93 4.93l1.56 1.56"></path>
+          <path d="M17.51 17.51l1.56 1.56"></path>
+          <path d="M2 12h2.2"></path>
+          <path d="M19.8 12H22"></path>
+          <path d="M4.93 19.07l1.56-1.56"></path>
+          <path d="M17.51 6.49l1.56-1.56"></path>
+        </svg>
+
+        <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.9 14.1A8.5 8.5 0 0 1 9.9 3.1a.6.6 0 0 0-.8-.7A10 10 0 1 0 21.6 14.9a.6.6 0 0 0-.7-.8z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+---
+layout: default
+---
+
+<section class="home-hero">
+  <div class="container home-hero-grid">
+    <div class="home-hero-copy">
+      <h1>{{ site.hero_title | default: "Portfolio template!" }}</h1>
+
+      {{ content }}
+
+      {% unless content and content != "" %}
+        <p>{{ site.description }}</p>
+      {% endunless %}
+    </div>
+
+    <div class="hero-avatar-wrap">
+      {% if site.profile_image %}
+        <img class="hero-avatar" src="{{ site.profile_image | relative_url }}" alt="{{ site.title }}">
+      {% else %}
+        <div class="hero-avatar-fallback"></div>
+      {% endif %}
+    </div>
+  </div>
+</section>

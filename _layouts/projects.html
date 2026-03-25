@@ -1,0 +1,44 @@
+---
+layout: default
+---
+
+<section class="page-section">
+  <div class="container">
+    <header class="page-header">
+      <h1>{{ page.title }}</h1>
+    </header>
+
+    {% if page.description %}
+      <div class="page-content">
+        <p>{{ page.description }}</p>
+      </div>
+    {% endif %}
+
+    <div class="project-list">
+      {% assign projects = site.projects | sort: "order" %}
+      {% for project in projects %}
+        <article class="project-item">
+          <a class="project-item-link" href="{{ project.url | relative_url }}">
+            <div class="project-item-main">
+              <h2 class="project-item-title">{{ project.title }}</h2>
+
+              {% if project.excerpt %}
+                <p class="project-item-excerpt">{{ project.excerpt | strip_html }}</p>
+              {% elsif project.description %}
+                <p class="project-item-excerpt">{{ project.description }}</p>
+              {% endif %}
+
+              {% if project.stack %}
+                <p class="project-item-stack">{{ project.stack }}</p>
+              {% endif %}
+            </div>
+
+            {% if project.year %}
+              <div class="project-item-year">{{ project.year }}</div>
+            {% endif %}
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

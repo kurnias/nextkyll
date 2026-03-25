@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+<section class="blog-index">
+  <div class="container">
+    <h1>{{ page.title | default: "Our Blog" }}</h1>
+
+    <div class="post-list">
+      {% for post in site.posts %}
+        <a class="post-list-item" href="{{ post.url | relative_url }}">
+          <span class="post-list-item-title">{{ post.title }}</span>
+          <span class="post-list-item-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
