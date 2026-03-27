@@ -13,11 +13,16 @@
   </title>
 
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
+  <!-- Theme init (no flash) -->
   <script>
     (function () {
       const stored = localStorage.getItem("theme");
@@ -27,13 +32,21 @@
     })();
   </script>
 </head>
+
 <body>
+
   {% include header.html %}
+
   <main class="site-main">
     {{ content }}
   </main>
+
   {% include footer.html %}
 
+  <!-- LIGHTBOX HTML -->
+  {% include lightbox.html %}
+
+  <!-- THEME TOGGLE -->
   <script>
     (function () {
       const root = document.documentElement;
@@ -49,6 +62,7 @@
         if (!sun || !moon) return;
 
         const current = root.getAttribute("data-theme");
+
         if (current === "dark") {
           sun.style.display = "block";
           moon.style.display = "none";
@@ -74,57 +88,57 @@
     })();
   </script>
 
-   <script>
-  (function () {
-    window.addEventListener("DOMContentLoaded", function () {
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImage = document.getElementById("lightbox-image");
-      const lightboxClose = document.getElementById("lightbox-close");
-      const triggers = document.querySelectorAll("[data-photo-src]");
+  <!-- LIGHTBOX SCRIPT -->
+  <script>
+    (function () {
+      window.addEventListener("DOMContentLoaded", function () {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxClose = document.getElementById("lightboxClose");
+        const triggers = document.querySelectorAll("[data-photo-src]");
 
-      if (!lightbox || !lightboxImage || !triggers.length) return;
+        if (!lightbox || !lightboxImage || !triggers.length) return;
 
-      function openLightbox(src, alt) {
-        lightboxImage.src = src;
-        lightboxImage.alt = alt || "";
-        lightbox.classList.add("is-open");
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
+        function openLightbox(src, alt) {
+          lightboxImage.src = src;
+          lightboxImage.alt = alt || "";
+          lightbox.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
 
-      function closeLightbox() {
-        lightbox.classList.remove("is-open");
-        lightbox.setAttribute("aria-hidden", "true");
-        lightboxImage.src = "";
-        document.body.style.overflow = "";
-      }
+        function closeLightbox() {
+          lightbox.classList.remove("is-open");
+          lightboxImage.src = "";
+          document.body.style.overflow = "";
+        }
 
-      triggers.forEach(function (trigger) {
-        trigger.addEventListener("click", function () {
-          openLightbox(
-            trigger.getAttribute("data-photo-src"),
-            trigger.getAttribute("data-photo-alt")
-          );
+        triggers.forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            openLightbox(
+              trigger.getAttribute("data-photo-src"),
+              trigger.getAttribute("data-photo-alt")
+            );
+          });
+        });
+
+        if (lightboxClose) {
+          lightboxClose.addEventListener("click", closeLightbox);
+        }
+
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeLightbox();
+          }
         });
       });
+    })();
+  </script>
 
-      if (lightboxClose) {
-        lightboxClose.addEventListener("click", closeLightbox);
-      }
-
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) {
-          closeLightbox();
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          closeLightbox();
-        }
-      });
-    });
-  })();
-</script>
 </body>
 </html>

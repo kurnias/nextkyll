@@ -1,0 +1,56 @@
+/* PHOTOS PAGE */
+
+.photo-grid {
+  column-width: 260px;
+  column-gap: 18px;
+  margin-top: 8px;
+}
+
+.photo-item {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 18px;
+}
+
+.photo-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.photo-button:hover img {
+  transform: scale(1.03);
+}
+
+.photo-variant-0 img {
+  border-radius: 12px;
+}
+
+.photo-variant-1 img {
+  border-radius: 18px;
+}
+
+.photo-variant-2 img {
+  border-radius: 10px;
+}
+
+.photo-variant-3 img {
+  border-radius: 14px;
+}
+
+.photo-variant-4 img {
+  border-radius: 20px;
+}

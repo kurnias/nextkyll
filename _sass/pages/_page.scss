@@ -1,0 +1,182 @@
+/* PAGE */
+
+.page-section {
+  padding-top: 68px;
+}
+
+.page-header {
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.page-content {
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.page-content p,
+.page-content ul,
+.page-content ol,
+.page-content blockquote,
+.page-content pre,
+.page-content table {
+  margin: 0 0 22px;
+}
+
+.page-content ul,
+.page-content ol {
+  padding-left: 1.4rem;
+}
+
+.page-content li + li {
+  margin-top: 0.35rem;
+}
+
+/* HEADINGS */
+
+.page-content h2 {
+  margin: 46px 0 20px;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.page-content h3 {
+  margin: 36px 0 18px;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.page-content h4 {
+  margin: 28px 0 14px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* LINKS */
+
+.page-content a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.page-content a:hover {
+  opacity: 0.75;
+}
+
+/* CODE */
+
+.page-content code,
+.page-content pre {
+  background: var(--soft);
+}
+
+.page-content code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+
+.page-content pre {
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.page-content pre code {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 0.95em;
+}
+
+/* BLOCKQUOTE */
+
+.page-content blockquote {
+  padding-left: 18px;
+  border-left: 3px solid var(--soft);
+  color: var(--muted);
+}
+
+/* IMAGES */
+
+.page-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* HORIZONTAL RULE */
+
+.page-content hr {
+  border: 0;
+  border-top: 1px solid var(--soft);
+  margin: 36px 0;
+}
+
+/* TABLES */
+
+.page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.page-content th,
+.page-content td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--soft);
+}
+
+.page-content th {
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+  .page-section {
+    padding-top: 52px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .page-content {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .page-content h2 {
+    font-size: 21px;
+    margin: 36px 0 16px;
+  }
+
+  .page-content h3 {
+    font-size: 19px;
+    margin: 30px 0 14px;
+  }
+
+  .page-content h4 {
+    font-size: 17px;
+  }
+
+  .page-content table {
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+  }
+}

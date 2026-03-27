@@ -1,0 +1,70 @@
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+
+  z-index: 9999;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* IMAGE */
+
+.lightbox-image {
+  max-width: min(1100px, 92vw);
+  max-height: 88vh;
+
+  border-radius: 10px;
+  display: block;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* CLOSE BUTTON */
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+
+  border: 0;
+  background: transparent;
+  color: white;
+
+  font-size: 40px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* OPTIONAL: subtle zoom animation */
+
+.lightbox.is-open .lightbox-image {
+  animation: lightboxFade 0.2s ease;
+}
+
+@keyframes lightboxFade {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

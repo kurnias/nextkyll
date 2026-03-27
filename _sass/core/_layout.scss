@@ -1,0 +1,13 @@
+.site-main {
+  min-height: calc(100vh - 160px);
+}
+
+.container {
+  width: min(var(--container), calc(100% - 56px));
+  margin: 0 auto;
+}
+
+.nav-container {
+  width: min(var(--nav-width), calc(100% - 56px));
+  margin: 0 auto;
+}

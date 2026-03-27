@@ -1,0 +1,90 @@
+/* BLOG INDEX */
+
+.blog-index {
+  padding-top: 75px;
+}
+
+/* TITLE */
+
+.blog-index h1 {
+  margin: 0 0 26px;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* LIST */
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ITEM */
+
+.post-list-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: baseline;
+
+  font-size: 18px;
+}
+
+/* TITLE */
+
+.post-list-item-title {
+  line-height: 1.5;
+}
+
+.post-list-item-title a {
+  display: inline-block;
+  transition: opacity 0.2s ease;
+}
+
+.post-list-item-title a:hover {
+  opacity: 0.7;
+}
+
+/* DATE */
+
+.post-list-item-date {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+/* OPTIONAL: subtle divider (clean look) */
+
+.post-list-item {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--soft);
+}
+
+.post-list-item:last-child {
+  border-bottom: none;
+}
+
+/* OPTIONAL: slightly tighter rhythm */
+
+.post-list {
+  gap: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+  .blog-index {
+    padding-top: 52px;
+  }
+
+  .post-list-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .post-list-item-date {
+    font-size: 14px;
+  }
+}
