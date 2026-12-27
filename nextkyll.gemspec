@@ -14,6 +14,8 @@ Gem::Specification.new do |spec|
   spec.metadata["source_code_uri"]  = "https://github.com/kurnias/nextkyll"
   spec.metadata["homepage_uri"]     = "https://sind.hu"
 
+  spec.require_paths = ["lib"]
+
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
     Dir[
       "assets/**/*",
@@ -21,6 +23,7 @@ Gem::Specification.new do |spec|
       "_includes/**/*",
       "_sass/**/*",
       "_data/**/*",
+      "lib/**/*.rb",
       "_config.yml",
       "LICENSE.txt",
       "README.md"

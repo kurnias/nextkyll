@@ -1,0 +1,76 @@
+---
+layout: page
+---
+{% comment %}
+  Photo gallery page. Front matter of the page (all optional):
+    photos_dir: folder of the photos (default: site.photos.dir, then
+                "/assets/images/photos/")
+  _config.yml (optional):
+    photos:
+      dir: /assets/images/photos/
+      seed: any text, changes the arrangement
+
+  With the theme plugin enabled (`plugins: [nextkyll]` in _config.yml) the
+  photos form a "bento" grid laid out at build time by the photo_tiles filter
+  (lib/nextkyll/photo_tiles.rb): a file name starting with "hlp_" makes a large
+  highlight tile. Without it every photo is a plain square tile.
+{% endcomment %}
+{% assign photos_dir = page.photos_dir | default: site.photos.dir | default: "/assets/images/photos/" %}
+{% assign photos = site.static_files
+  | where_exp: "file", "file.path contains photos_dir"
+  | sort: "name"
+%}
+
+{% assign images = "" | split: "" %}
+{% for photo in photos %}
+  {% assign ext = photo.extname | downcase %}
+  {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" or ext == ".gif" %}
+    {% assign images = images | push: photo %}
+  {% endif %}
+{% endfor %}
+
+{{ content }}
+
+{% comment %} Unknown filters are ignored by Liquid, so without the plugin `tiles` is just `images`. {% endcomment %}
+{% assign tiles = images | photo_tiles: site.photos.seed %}
+
+<div class="photo-gallery">
+  <div class="photo-grid">
+    {% for item in tiles %}
+      {% if item.cols %}
+        {% assign photo = item.photo %}
+        {% assign alt = item.alt %}
+      {% else %}
+        {% assign photo = item %}
+        {% assign alt = item.basename %}
+        {% assign prefix = alt | slice: 0, 4 | downcase %}
+        {% if prefix == "hlp_" %}{% assign alt = alt | slice: 4, alt.size %}{% endif %}
+        {% assign alt = alt | replace: "_", " " | replace: "-", " " | strip %}
+      {% endif %}
+      <figure
+        class="photo-item{% if item.shape %} is-{{ item.shape }}{% endif %}{% if item.highlight %} is-highlight{% endif %}"
+        {% if item.cols %}style="--tile-c: {{ item.cols }}; --tile-r: {{ item.rows }}; --tile-nc: {{ item.cols_narrow }}; --tile-nr: {{ item.rows_narrow }}"{% endif %}
+      >
+        <button
+          class="photo-button"
+          type="button"
+          data-photo-src="{{ photo.path | relative_url }}"
+          data-photo-alt="{{ alt | escape }}"
+        >
+          <img
+            src="{{ photo.path | relative_url }}"
+            alt="{{ alt | escape }}"
+            {% if item.width %}width="{{ item.width }}"
+            height="{{ item.height }}"{% endif %}
+            loading="lazy"
+            decoding="async"
+          >
+        </button>
+      </figure>
+    {% endfor %}
+  </div>
+</div>
+
+{% if images.size == 0 %}
+  <p>No photos yet.</p>
+{% endif %}

@@ -33,6 +33,47 @@ Or install it yourself as:
 
 TODO: Write usage instructions here. Describe your available layouts, includes, sass and/or assets.
 
+### Photo gallery
+
+The `photos` layout shows every image in a folder as a "bento" grid: 3 columns
+on wide screens, 2 on narrow ones, with each photo in a tile close to its shape.
+The grid is laid out at build time so it packs without holes.
+
+1. Enable the theme plugin in `_config.yml`:
+
+   ```yaml
+   plugins:
+     - nextkyll
+   ```
+
+2. Create a page, for example `photos.md`:
+
+   ```yaml
+   ---
+   layout: photos
+   title: Photos
+   permalink: /photos/
+   ---
+   ```
+
+3. Put JPEG, PNG, WebP, AVIF or GIF files in `assets/images/photos/`. Photos are
+   ordered by file name, and their alt text is the file name. A file name that
+   starts with `hlp_` (highlight) gets a large tile; the prefix is left out of
+   the alt text.
+
+Optional settings in `_config.yml`:
+
+```yaml
+photos:
+  dir: /assets/images/photos/ # folder of the photos; a page can set photos_dir instead
+  seed: summer                # any text; changes the arrangement
+```
+
+The plugin is pure Ruby with no extra gems. GitHub Pages builds with plugins
+only when the site is built by a GitHub Actions workflow; the classic Pages
+builder ignores the plugin. Without the plugin the layout still works and shows
+every photo as a plain square tile.
+
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/hello. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
