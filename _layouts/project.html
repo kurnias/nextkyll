@@ -33,7 +33,7 @@ layout: default
       <div class="project-gallery">
         {% for img in page.gallery %}
           <div class="project-gallery-item">
-            <img src="{{ img | relative_url }}" loading="lazy">
+            <img src="{{ img | relative_url }}" alt="{{ page.title | escape }}, image {{ forloop.index }}" loading="lazy">
           </div>
         {% endfor %}
       </div>

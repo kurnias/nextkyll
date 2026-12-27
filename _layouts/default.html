@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   {% seo title=false %}
+  {%- comment -%}
+    Included only when jekyll-feed is enabled: the include is parsed at render
+    time, so sites without the plugin never meet the feed_meta tag.
+  {%- endcomment -%}
+  {% if site.plugins contains "jekyll-feed" %}{% include feed-meta.html %}{% endif %}
   <title>
     {% if page.title %}
       {{ page.title }} · {{ site.title }}
@@ -102,12 +107,14 @@
           lightboxImage.src = src;
           lightboxImage.alt = alt || "";
           lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
         }
 
         function closeLightbox() {
           lightbox.classList.remove("is-open");
-          lightboxImage.src = "";
+          lightbox.setAttribute("aria-hidden", "true");
+          lightboxImage.removeAttribute("src");
           document.body.style.overflow = "";
         }
 
