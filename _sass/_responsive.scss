@@ -1,18 +1,3 @@
-@media (max-width: 900px) {
-  .photo-grid {
-    --photo-gap: 16px; /* slightly tighter */
-  }
-}
+/* RESPONSIVE */
 
-@media (max-width: 520px) {
-  /* One photo per line, each at full width and its own height. */
-  .photo-row {
-    flex-direction: column;
-  }
-
-  .photo-item,
-  .photo-row.is-single .photo-item {
-    flex: none;
-    width: 100%;
-  }
-}
+/* The photo gallery adapts with a container query, see pages/_photos.scss. */
