@@ -1,21 +1,18 @@
 @media (max-width: 900px) {
   .photo-grid {
-    column-width: 220px;
-    column-gap: 16px; /* slightly tighter */
-  }
-
-  .photo-item {
-    margin-bottom: 16px;
+    --photo-gap: 16px; /* slightly tighter */
   }
 }
 
 @media (max-width: 520px) {
-  .photo-grid {
-    column-width: 100%;
-    column-gap: 0;
+  /* One photo per line, each at full width and its own height. */
+  .photo-row {
+    flex-direction: column;
   }
 
-  .photo-item {
-    margin-bottom: 16px;
+  .photo-item,
+  .photo-row.is-single .photo-item {
+    flex: none;
+    width: 100%;
   }
 }
